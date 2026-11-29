@@ -51,52 +51,6 @@ The npm package is named `dsh-plugin-skillkey`. Until the first registry release
 
 The plugin deliberately keeps the deep content on the site: install commands, FAQ and source verification are maintained there, and the panel renders a cached copy of the index. A fork of this panel can therefore never drift out of date.
 
-## Data source
-
-The panel reads exactly one endpoint:
-
-```text
-GET https://api.skillkey.org/index.en.json
-```
-
-The payload contains only reviewed repositories, with their skill names:
-
-```json
-{
-  "generatedAt": "2026-11-29T00:00:00.000Z",
-  "locale": "en",
-  "total": 56,
-  "items": [
-    {
-      "id": "anthropics/skills",
-      "ownerSlug": "anthropics",
-      "slug": "skills",
-      "name": "Anthropic Skills",
-      "author": "Anthropic",
-      "description": "Anthropic's official Skills repository …",
-      "category": "development",
-      "categoryLabel": "Development",
-      "stars": 200574,
-      "skills": ["docx", "pdf", "pptx", "…"]
-    }
-  ]
-}
-```
-
-- Roughly 19 KB gzipped for the current catalogue, so the whole index fits in one request.
-- `Access-Control-Allow-Origin: *` — the browser fetches it directly; the plugin has no server side.
-- Responses are cached by the API for five minutes, and the client keeps an in-memory copy for five minutes as well.
-
-Related public endpoints used elsewhere on the site:
-
-| Endpoint | Contents |
-| --- | --- |
-| [`catalog.en.json`](https://api.skillkey.org/catalog.en.json) | Full repository catalogue |
-| [`stats.json`](https://api.skillkey.org/stats.json) | Category counts |
-| [`about.json`](https://api.skillkey.org/about.json) | Service metadata |
-
-Human-readable pages live on the main site: the [skill directory](https://skillkey.org/skills), individual repositories such as [anthropics/skills](https://skillkey.org/skills/anthropics/skills), and the [homepage](https://skillkey.org/).
-
 ## Architecture
 
 The browser bundle follows **Feature-Sliced Design**, with dependencies pointing downward only. Every slice exposes a public `index.ts`.
