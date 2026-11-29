@@ -10,6 +10,8 @@
 
 > The built-in `/skill` command invokes skills you have already installed. This plugin is for the step before that: discovery.
 
+![SkillKey panel in DeepSeek Harness showing repository cards with avatars, stars and skill counts](./docs/screenshot-repositories.png)
+
 ## Features
 
 - **Sidebar panel** — SkillKey sits next to the built-in Plugins and Schedules entries, not inside Settings.
