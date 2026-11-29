@@ -5,7 +5,7 @@ Thanks for taking the time to improve **SkillKey for DeepSeek Harness**. This do
 ## Before you start
 
 - **Scope.** This plugin is a read-only index of the repositories listed on [skillkey.org](https://skillkey.org/). Features that need accounts, install/uninstall actions, local skill management, or rich repository pages belong on the site, not in the panel.
-- **Content lives on the site.** Descriptions, category labels, star counts and skill names all come from the public API. To add or correct a repository, use the listing flow on [skillkey.org](https://skillkey.org/); changes here cannot fix a missing entry.
+- **Content lives on the site.** Descriptions, category labels, star counts and skill names come from [skillkey.org](https://skillkey.org/). To add or correct a repository, use the listing flow there; changes here cannot fix a missing entry.
 - **Bugs and ideas.** Search the [issue tracker](https://github.com/yacuo/skillkey-plugin/issues) first, then open an issue with the DSH version, the profile you run, and reproduction steps. UI issues are much easier to act on with a screenshot and the viewport width.
 
 ## Development setup
@@ -14,7 +14,6 @@ Prerequisites:
 
 - Node.js ≥ 22.6
 - A working `dsh` CLI with the `web` profile
-- Optional: a sibling `skillkey-api` checkout, if you want to run against local data instead of the public API
 
 ```bash
 git clone https://github.com/yacuo/skillkey-plugin.git
@@ -26,23 +25,17 @@ dsh plugin --profile web add file:$PWD
 
 Then restart the host and open the **SkillKey** entry in the sidebar.
 
-### Running against local data
+### Local host
+
+`ops/start-dev.sh` rebuilds the bundle, syncs it and the host files into `~/.dsh/profiles/<profile>/node_modules/dsh-plugin-skillkey`, and restarts `dsh web`; `ops/stop-dev.sh` stops it. Both assume a local checkout layout.
 
 ```bash
-(cd ../skillkey-api && npm run build)   # writes skillkey-api/public/index.en.json
-./ops/start-dev.sh                      # local API :7842 + dsh web :7923
-./ops/start-dev.sh --skip-build         # reuse the current client bundle
-./ops/start-dev.sh --remote-api         # use https://api.skillkey.org instead
-./ops/stop-dev.sh                       # stop dsh web and the local API
+./ops/start-dev.sh
+./ops/start-dev.sh --skip-build
+./ops/stop-dev.sh
 ```
 
-The scripts sync `client/` and the host files into `~/.dsh/profiles/<profile>/node_modules/dsh-plugin-skillkey` and restart `dsh web`. Re-run them after every source change; the installed copy is not a symlink.
-
-To point the build at another API origin:
-
-```bash
-SKILLKEY_API_BASE=http://127.0.0.1:7842 npm run build
-```
+Re-run after every source change; the installed copy is not a symlink.
 
 ## Project layout
 
@@ -62,7 +55,7 @@ When adding code, keep these rules:
 
 1. **Dependencies point downward only** — `app → pages → widgets → features → entities → shared`. A slice never imports from a layer above it.
 2. **Slices speak through `index.ts`** — import `features/pagination`, not `features/pagination/ui/Pagination`.
-3. **Keep UI strings English.** The panel, the API payload and the documentation are all English; there is no locale layer.
+3. **Keep UI strings English.** The panel and the documentation are all English; there is no locale layer.
 4. **All site URLs live in [`src/shared/config`](./src/shared/config/index.ts).** Do not scatter `skillkey.org` links through components.
 5. **No new runtime dependencies** without discussing it in an issue first. React and the host modules are provided by DSH.
 6. **The panel stays read-only.** No credentials, no model calls, no disk access, no plugin-side proxy.

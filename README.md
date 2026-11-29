@@ -20,7 +20,7 @@
 - **Responsive card grid** — 1 / 2 / 3 / 4 / 5 columns depending on viewport width, aligned with the [SkillKey skills directory](https://skillkey.org/skills).
 - **Pagination that respects the grid** — four rows per page, so the page size follows the current column count.
 - **Repository detail view** — full description, category, star count and the complete skill file list, paginated 20 at a time.
-- **Every outbound link points to SkillKey** — homepage, repository pages such as [skillkey.org/skills/anthropics/skills](https://skillkey.org/skills/anthropics/skills), and the public API at [api.skillkey.org](https://api.skillkey.org).
+- **Every outbound link points to SkillKey** — the homepage and repository pages such as [skillkey.org/skills/anthropics/skills](https://skillkey.org/skills/anthropics/skills).
 - **Read-only by design** — no install/uninstall actions, no local skill management, no credentials, no model calls, no token cost.
 
 ## Install
@@ -78,40 +78,17 @@ npm test            # node --test
 npm run build       # production bundle → client/client.js
 ```
 
-### End-to-end against local data
+### Local host
 
-The repository ships with two operator scripts for running the panel against a local copy of the SkillKey API. They expect a `skillkey-api` checkout as a sibling directory:
+`ops/start-dev.sh` rebuilds the bundle, syncs it into the `web` profile and restarts `dsh web` on port 7923; `ops/stop-dev.sh` stops it. Both are maintainer helpers and assume a local checkout layout.
 
 ```bash
-# generate public/index.en.json once in the sibling API project
-(cd ../skillkey-api && npm run build)
-
-# local API on :7842, build, sync into the profile, restart dsh web on :7923
 ./ops/start-dev.sh
-
-# reuse the current bundle / use https://api.skillkey.org instead
 ./ops/start-dev.sh --skip-build
-./ops/start-dev.sh --remote-api
-
-# stop dsh web and the local API
 ./ops/stop-dev.sh
 ```
 
 `start-dev.sh` copies `client/`, `index.js`, `package.json` and `cordis.patch.yml` into `~/.dsh/profiles/web/node_modules/dsh-plugin-skillkey`. Re-run it after every source change; the profile copy is not a symlink.
-
-### API origin
-
-The API origin is inlined at build time:
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `SKILLKEY_API_BASE` | `https://api.skillkey.org` | Origin used for `index.en.json` |
-
-```bash
-SKILLKEY_API_BASE=http://127.0.0.1:7842 npm run build
-```
-
-Rebuild after changing it. Self-hosted mirrors of the index work the same way, as long as they serve the same payload shape and allow cross-origin reads.
 
 ## Contributing
 
@@ -120,7 +97,7 @@ Contributions are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) for the dev
 Two useful rules of thumb:
 
 - **Index in the plugin, detail on the site.** If a feature needs accounts, install actions, local skill management or rich repository pages, it belongs on [skillkey.org](https://skillkey.org/) rather than in this panel.
-- **The site is the source of truth.** If a repository is missing, misclassified or outdated in the panel, fix the listing on [skillkey.org](https://skillkey.org/) — the plugin only renders what the public API returns.
+- **The site is the source of truth.** If a repository is missing, misclassified or outdated in the panel, fix the listing on [skillkey.org](https://skillkey.org/).
 
 If you maintain a skill repository and would like it indexed, the process starts at the [SkillKey homepage](https://skillkey.org/). More DeepSeek Harness plugins are listed in the [DSH plugin market](https://dsh-plugin.org).
 
