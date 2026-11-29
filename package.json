@@ -43,6 +43,7 @@
   ],
   "scripts": {
     "build": "tsdown",
+    "prepack": "npm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test",
     "dev": "bash ops/start-dev.sh",

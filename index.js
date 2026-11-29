@@ -7,4 +7,13 @@
 
 export const name = 'dsh-plugin-skillkey'
 
-export function apply() {}
+/**
+ * DSH plugin entry point.
+ *
+ * The host half has nothing to register — all slots live in the browser bundle —
+ * but the module still exports `apply(ctx)` so the Loader can mount the package
+ * according to the DSH plugin contract.
+ */
+export function apply(ctx) {
+  void ctx
+}

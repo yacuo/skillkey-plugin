@@ -25,9 +25,15 @@
 
 ## Install
 
+```bash
+dsh plugin --profile web add dsh-plugin-skillkey
+```
+
+Restart `dsh web`, refresh the page, and open **SkillKey** in the left sidebar.
+
 ### From source
 
-Requires Node.js ≥ 22.6 and a DSH installation with the `web` profile.
+To work on the plugin itself, install the checkout instead. Requires Node.js ≥ 22.6 and a DSH installation with the `web` profile.
 
 ```bash
 git clone https://github.com/yacuo/skillkey-plugin.git
@@ -36,10 +42,6 @@ npm install
 npm run build
 dsh plugin --profile web add file:$PWD
 ```
-
-Restart `dsh web`, refresh the page, and open **SkillKey** in the left sidebar.
-
-The npm package is named `dsh-plugin-skillkey`. Until the first registry release, install from the checkout above.
 
 ## Usage
 
