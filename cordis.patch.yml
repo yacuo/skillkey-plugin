@@ -1,0 +1,4 @@
+# dsh bundle patch: inserts the SkillKey skills index panel into a profile's layer stack.
+- insert:
+    - id: dsh-plugin-skillkey
+      name: 'dsh-plugin-skillkey'
