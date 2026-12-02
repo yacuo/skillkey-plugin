@@ -586,7 +586,7 @@ dsh plugin --profile web add file:/absolute/path/to/skillkey-dsh-plugin
 
 ### 6.1 写在哪个目录
 
-**就写在当前目录**：`plugin-hub-workspace/skillkey/skillkey-dsh-plugin/`，作为独立 git 仓库。
+**就写在当前目录**：`skillkey-workspace/skillkey-dsh-plugin/`，作为独立 git 仓库。
 依据：现有 `skillkey-api`、`skillkey-pipeline`、`skillkey-desktop`、`skillkey-skills-md0` 都是各自独立的仓库（相同工作区并列），而不是一个大仓的子目录。
 
 **不要**放进 `dsh-plugin-hub`：
